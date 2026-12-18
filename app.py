@@ -1,4 +1,3 @@
-
 import streamlit as st
 import requests
 import os
@@ -8,6 +7,49 @@ st.set_page_config(
     page_title="Weather Forecast App",
     page_icon="🌦️",
     layout="wide"
+)
+
+# =================================
+# BACKGROUND AND STYLE
+# =================================
+
+st.markdown(
+    """
+    <style>
+    /* Sky gradient background */
+    .stApp {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #6dd5fa 100%);
+        background-attachment: fixed;
+    }
+
+    /* Transparent top bar so the gradient shows through */
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+
+    /* White text on the gradient */
+    .stApp h1,
+    .stApp h2,
+    .stApp h3,
+    .stApp .stMarkdown p,
+    .stApp label p,
+    .stApp [data-testid="stMetricLabel"] *,
+    .stApp [data-testid="stMetricValue"],
+    .stApp [data-testid="stCaptionContainer"],
+    .stApp .stTabs [data-baseweb="tab"] p {
+        color: #ffffff;
+    }
+
+    /* Alert boxes keep a light background with dark text */
+    .stApp [data-testid="stAlert"] {
+        background: rgba(255, 255, 255, 0.92);
+    }
+    .stApp [data-testid="stAlert"] * {
+        color: #0b1f3a !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 st.title("🌦️ Weather Forecast Application")
